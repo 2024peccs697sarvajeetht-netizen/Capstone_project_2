@@ -7,7 +7,7 @@ __pycache__/
 .DS_Store
 
 # data is downloaded by scripts/download_data.py (USAID data is CC BY-ND: we must not republish a modified copy)
-data/
+/data/
 
 # large or regenerated outputs
 models/*.pkl
