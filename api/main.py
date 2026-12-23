@@ -33,7 +33,9 @@ from freight_opt.optimize.solver import build_candidates, solve  # noqa: E402
 
 app = FastAPI(title="Intelligent Route Optimization Platform",
               description="Late-delivery risk by transport mode, multimodal route planning and disruption replay.")
+# the website calls the API straight from the browser: localhost in development, the Vercel site in production
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+                   allow_origin_regex=r"https://dynamic-route-optimization[a-z0-9-]*\.vercel\.app",
                    allow_methods=["*"], allow_headers=["*"])
 
 MODES = ["Air", "Ocean", "Truck", "Air Charter"]
