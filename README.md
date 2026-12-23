@@ -86,6 +86,14 @@ Sections: the problem, how it works, **live risk check**, **route planner** (sli
 and data sources. Maps use free OpenFreeMap vector tiles; sea routes follow real shipping lanes (searoute),
 air routes are great-circle arcs. Road legs are drawn straight (the public OSRM servers refused geometry requests).
 
+## Deployment
+
+- **API → Render** (free plan) from `render.yaml`. The build downloads the free USAID file and rebuilds the tables
+  (`scripts/deploy_build.py`); no licensed rows are in this repository. The selected model (`models/delay_model.pkl`)
+  is committed, so the free server does not retrain; retraining stays a laptop task. The free plan sleeps after
+  15 minutes idle — open the site a minute before a demo.
+- **Website → Vercel** from `web/`. `web/vercel.json` forwards `/api/*` to the Render service.
+
 ## The Streamlit dashboard (internal tool)
 
 `uv run streamlit run app/streamlit_app.py` opens four tabs:

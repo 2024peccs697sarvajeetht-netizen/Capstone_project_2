@@ -11,6 +11,8 @@ data/
 
 # large or regenerated outputs
 models/*.pkl
+# the selected late-risk model is committed so the hosted API need not retrain (parameters, not data rows)
+!models/delay_model.pkl
 
 # web app
 node_modules/

@@ -5,6 +5,7 @@ Docs:  http://127.0.0.1:8000/docs
 Owner: Member 3 (Product & MLOps).
 """
 import json
+import os
 import pickle
 import subprocess
 import sys
@@ -370,6 +371,9 @@ def _run_retrain() -> None:
 
 @app.post("/retrain")
 def retrain():
+    if os.environ.get("DISABLE_RETRAIN") == "1":
+        raise HTTPException(403, "Retraining is turned off on the hosted server - run it on the laptop "
+                                 "(uv run python scripts/run_all.py --retrain).")
     with JOB_LOCK:
         if JOB["state"] == "running":
             raise HTTPException(409, "retraining is already running")

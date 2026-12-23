@@ -1,0 +1,35 @@
+hub,city,country,role,lat,lon,airport,port,port_lat,port_lon,port_vessels,gateway_ports,rail
+HYD,Hyderabad,India,origin,17.231318,78.429855,HYD,,,,,"MAA,BOM",True
+BOM,Mumbai,India,origin,19.088699,72.867897,BOM,Mumbai-Jawaharlal Nehru (Nhava Sheva),18.91732276,72.93965039,6559.0,,True
+MAA,Chennai,India,origin,12.990005,80.169296,MAA,Chennai (Madras),13.10046724,80.29425074,1511.0,,True
+BLR,Bengaluru,India,origin,13.1979,77.706299,BLR,,,,,MAA,True
+GOI,Goa,India,origin,15.380062,73.833328,GOI,Mormugao,15.40731887,73.80153102,367.0,,False
+DEL,Delhi,India,origin,28.55563,77.09519,DEL,,,,,BOM,True
+PVG,Shanghai,China,origin,31.1434,121.805,PVG,Shanghai,31.19179536,121.6441968,41093.0,,False
+SZX,Shenzhen,China,origin,22.639474,113.803262,SZX,Shekou (Shenzhen),22.58146762,113.8103377,3509.0,,False
+PEK,Beijing,China,origin,40.077349,116.596702,PEK,,,,,PVG,True
+LAX,Los Angeles,United States,origin,33.942501,-118.407997,LAX,Los Angeles-Long Beach,33.75569193,-118.2437881,3793.0,,True
+EWR,New York,United States,origin,40.6894,-74.170545,EWR,New York-New Jersey,40.63298387,-74.17942126,3883.0,,True
+ORD,Chicago,United States,origin,41.9786,-87.9048,ORD,,,,,"LAX,EWR",True
+MEM,Memphis,United States,origin,35.043845,-89.97634,MEM,,,,,EWR,True
+JNB,Johannesburg,South Africa,destination,-26.140081,28.246801,JNB,,,,,DUR,True
+DUR,Durban,South Africa,gateway,-29.613381,31.117942,DUR,Durban,-29.88212961,31.02302243,2506.0,,True
+LOS,Lagos,Nigeria,destination,6.57737,3.32116,LOS,Lagos,6.447337,3.334134321,2054.0,,False
+ABJ,Abidjan,Cote d'Ivoire,destination,5.26139,-3.92629,ABJ,Abidjan,5.283956223,-4.010908317,1508.0,,False
+EBB,Kampala,Uganda,destination,0.042386,32.443501,EBB,,,,,MBA,False
+SGN,Ho Chi Minh City,Vietnam,destination,10.8188,106.652,SGN,Cat Lai (Saigon New Port),10.7683557993276,106.802314203887,4635.0,,False
+LUN,Lusaka,Zambia,destination,-15.330833,28.452722,LUN,,,,,DAR,True
+PAP,Port-au-Prince,Haiti,destination,18.580023,-72.292596,PAP,Port Au Prince,18.62806777,-72.35783182,614.0,,False
+MPM,Maputo,Mozambique,destination,-25.920799,32.572601,MPM,Maputo,-25.95563087,32.52103798,864.0,,False
+HRE,Harare,Zimbabwe,destination,-17.931801,31.0928,HRE,,,,,BEW,False
+BEW,Beira,Mozambique,gateway,-19.7964,34.9076,BEW,Beira,-19.8110704,34.83983895,598.0,,False
+DAR,Dar es Salaam,Tanzania,destination,-6.873499,39.207288,DAR,Dar Es Salaam,-6.843548595,39.29619624,907.0,,True
+KGL,Kigali,Rwanda,destination,-1.96863,30.1395,KGL,,,,,DAR,False
+FIH,Kinshasa,Congo DRC,destination,-4.38575,15.4446,FIH,,,,,MAT,False
+MAT,Matadi,Congo DRC,gateway,-5.79961,13.4404,MAT,Matadi,-5.827041369,13.44436672,424.0,,False
+GEO,Georgetown,Guyana,destination,6.49855,-58.254101,GEO,Georgetown,19.29629306,-81.38380906,253.0,,False
+ADD,Addis Ababa,Ethiopia,destination,8.97789,38.799301,ADD,,,,,JIB,True
+JIB,Djibouti,Djibouti,gateway,11.5473,43.1595,JIB,Djibouti,11.59746443,43.10371866,1296.0,,True
+JUB,Juba,South Sudan,destination,4.87201,31.601101,JUB,,,,,MBA,False
+NBO,Nairobi,Kenya,destination,-1.318886,36.928233,NBO,,,,,MBA,True
+MBA,Mombasa,Kenya,gateway,-4.03483,39.5942,MBA,Mombasa,-4.048091983,39.6344671,1444.0,,True

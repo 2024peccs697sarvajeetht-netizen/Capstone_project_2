@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowRightIcon, LoaderCircleIcon } from "lucide-react"
 
 import { NetworkMap } from "@/components/network-map"
 import { Badge } from "@/components/ui/badge"
@@ -32,6 +33,13 @@ export function Hero() {
   const air = useCountUp(f?.air_share_pct)
   const times = useCountUp(ratio)
   const late = useCountUp(f?.late_pct)
+  // the free API host sleeps when idle; say so instead of showing an empty page while it wakes
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    if (!meta.isLoading) return setSlow(false)
+    const timer = setTimeout(() => setSlow(true), 4000)
+    return () => clearTimeout(timer)
+  }, [meta.isLoading])
 
   return (
     <section id="top" className="border-b">
@@ -55,6 +63,12 @@ export function Hero() {
               See the results
             </Button>
           </div>
+          {slow && (
+            <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+              <LoaderCircleIcon className="size-4 animate-spin" />
+              Waking up the server — free hosting sleeps when idle, so the first visit takes about a minute.
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-6 pt-4 sm:grid-cols-4">
             <Stat value={f ? fmt.num(shipments) : "–"} label="real shipments analysed" />
             <Stat value={f ? fmt.pct(air, 0) : "–"} label="sent by air" />

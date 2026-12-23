@@ -1,0 +1,16 @@
+# Render blueprint for the API. The website (web/) is deployed separately on Vercel and forwards /api/* here.
+services:
+  - type: web
+    name: dynamic-route-optimization-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install uv && uv sync --frozen --no-dev && uv run python scripts/deploy_build.py
+    startCommand: .venv/bin/uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      # retraining needs the 82 MB flight data and more CPU than the free plan has: it stays a laptop task
+      - key: DISABLE_RETRAIN
+        value: "1"
