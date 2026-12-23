@@ -1,0 +1,5 @@
+train_window,rows,model,pr_auc,roc_auc,recall_at_p0.5,threshold,f1_at_threshold
+2006-2012 (all years),6507,logistic,0.3351,0.7497,0.0789,0.9294,0.1364
+2006-2012 (all years),6507,xgboost,0.3137,0.7331,0.0044,0.8615,0.0087
+2010-2012 only,3488,logistic,0.3158,0.7161,0.0789,0.8896,0.1364
+2010-2012 only,3488,xgboost,0.313,0.7327,0.0,1.0,0.0

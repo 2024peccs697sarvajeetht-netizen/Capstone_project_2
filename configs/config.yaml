@@ -1,0 +1,166 @@
+# Central settings for the Intelligent Route Optimization Platform.
+# Every number marked "assumption" is a planning value, not a measured fact.
+# They are kept here so the client (and the Week 4 change request) can change them in one place.
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  figures: reports/figures
+  models: models
+
+random_seed: 42
+
+sources:
+  # Official USAID file, saved by the Internet Archive (data.usaid.gov is offline). Licence CC BY-ND 4.0.
+  scms_shipments: http://web.archive.org/web/20250129185137id_/https://data.usaid.gov/api/views/a3rc-nmf6/rows.csv?accessType=DOWNLOAD
+  # US Bureau of Transportation Statistics, On-Time Performance (public domain). One zip per month.
+  bts_ontime: https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_{year}_{month}.zip
+  bts_months: [[2024, 1], [2024, 2], [2024, 3]]
+  # IMF PortWatch (reuse with attribution, https://www.imf.org/external/terms.htm). Cached CSV exports.
+  portwatch_ports: https://hub.arcgis.com/api/v3/datasets/acc668d199d1472abaaf2467133d4ca4_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1
+  portwatch_disruptions: https://hub.arcgis.com/api/v3/datasets/d9b37bf4b2104c85aebdcc0c1d8a2ab7_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1
+  # OurAirports (public domain).
+  airports: https://davidmegginson.github.io/ourairports-data/airports.csv
+  # OSRM demo server on OpenStreetMap data (ODbL). Light use only; results are cached to disk.
+  osrm: https://router.project-osrm.org/route/v1/driving/{lon1},{lat1};{lon2},{lat2}?overview=false
+
+# ---------------------------------------------------------------- shipment model (ML 1)
+shipment_model:
+  time_col: scheduled_delivery_date
+  # user decision 2026-12-22: use all years. Chronological split of 2006-2015 rows:
+  # 2014-2015 (24.65%) = test, 2013 (12.32%) = validation, 2006-2012 = train
+  population_from: "2006-01-01"
+  test_size: 0.2465
+  val_size: 0.1232
+
+# ---------------------------------------------------------------- network
+# Hubs: every hub has a city airport, and optionally a seaport (PortWatch port name) and a rail terminal.
+# A hub without its own seaport reaches the sea through "gateway_ports" by road/rail.
+hubs:
+  # India (origins)
+  - {id: HYD, city: Hyderabad,    country: India, role: origin, airport: HYD, port: null,          gateway_ports: [MAA, BOM], rail: true}
+  - {id: BOM, city: Mumbai,       country: India, role: origin, airport: BOM, port: "Mumbai-Jawaharlal Nehru (Nhava Sheva)", gateway_ports: [],       rail: true}
+  - {id: MAA, city: Chennai,      country: India, role: origin, airport: MAA, port: "Chennai (Madras)",      gateway_ports: [],         rail: true}
+  - {id: BLR, city: Bengaluru,    country: India, role: origin, airport: BLR, port: null,          gateway_ports: [MAA],      rail: true}
+  - {id: GOI, city: Goa,          country: India, role: origin, airport: GOI, port: Mormugao,      gateway_ports: [],         rail: false}
+  - {id: DEL, city: Delhi,        country: India, role: origin, airport: DEL, port: null,          gateway_ports: [BOM],      rail: true}
+  # China (origins)
+  - {id: PVG, city: Shanghai,     country: China, role: origin, airport: PVG, port: Shanghai,      gateway_ports: [],         rail: false}
+  - {id: SZX, city: Shenzhen,     country: China, role: origin, airport: SZX, port: "Shekou (Shenzhen)",     gateway_ports: [],         rail: false}
+  - {id: PEK, city: Beijing,      country: China, role: origin, airport: PEK, port: null,          gateway_ports: [PVG],      rail: true}
+  # USA (origins)
+  - {id: LAX, city: Los Angeles,  country: United States, role: origin, airport: LAX, port: Los Angeles-Long Beach, gateway_ports: [], rail: true}
+  - {id: EWR, city: New York,     country: United States, role: origin, airport: EWR, port: New York-New Jersey,    gateway_ports: [], rail: true}
+  - {id: ORD, city: Chicago,      country: United States, role: origin, airport: ORD, port: null, gateway_ports: [LAX, EWR], rail: true}
+  - {id: MEM, city: Memphis,      country: United States, role: origin, airport: MEM, port: null, gateway_ports: [EWR],      rail: true}
+  # Destinations (the main receiving countries in the shipment data)
+  - {id: JNB, city: Johannesburg, country: South Africa,  role: destination, airport: JNB, port: null,           gateway_ports: [DUR], rail: true}
+  - {id: DUR, city: Durban,       country: South Africa,  role: gateway,     airport: DUR, port: Durban,         gateway_ports: [],    rail: true}
+  - {id: LOS, city: Lagos,        country: Nigeria,       role: destination, airport: LOS, port: Lagos,   gateway_ports: [],    rail: false}
+  - {id: ABJ, city: Abidjan,      country: Cote d'Ivoire, role: destination, airport: ABJ, port: Abidjan,        gateway_ports: [],    rail: false}
+  - {id: EBB, city: Kampala,      country: Uganda,        role: destination, airport: EBB, port: null,           gateway_ports: [MBA], rail: false}
+  - {id: SGN, city: Ho Chi Minh City, country: Vietnam,   role: destination, airport: SGN, port: "Cat Lai (Saigon New Port)", gateway_ports: [], rail: false}
+  - {id: LUN, city: Lusaka,       country: Zambia,        role: destination, airport: LUN, port: null,           gateway_ports: [DAR], rail: true}
+  - {id: PAP, city: Port-au-Prince, country: Haiti,       role: destination, airport: PAP, port: Port Au Prince, gateway_ports: [],    rail: false}
+  - {id: MPM, city: Maputo,       country: Mozambique,    role: destination, airport: MPM, port: Maputo,         gateway_ports: [],    rail: false}
+  - {id: HRE, city: Harare,       country: Zimbabwe,      role: destination, airport: HRE, port: null,           gateway_ports: [BEW], rail: false}
+  - {id: BEW, city: Beira,        country: Mozambique,    role: gateway,     airport: BEW, port: Beira,          gateway_ports: [],    rail: false}
+  - {id: DAR, city: Dar es Salaam, country: Tanzania,     role: destination, airport: DAR, port: Dar Es Salaam,  gateway_ports: [],    rail: true}
+  - {id: KGL, city: Kigali,       country: Rwanda,        role: destination, airport: KGL, port: null,           gateway_ports: [DAR], rail: false}
+  - {id: FIH, city: Kinshasa,     country: Congo DRC,     role: destination, airport: FIH, port: null,           gateway_ports: [MAT], rail: false}
+  - {id: MAT, city: Matadi,       country: Congo DRC,     role: gateway,     airport: MAT, port: Matadi,         gateway_ports: [],    rail: false}
+  - {id: GEO, city: Georgetown,   country: Guyana,        role: destination, airport: GEO, port: Georgetown,     gateway_ports: [],    rail: false}
+  - {id: ADD, city: Addis Ababa,  country: Ethiopia,      role: destination, airport: ADD, port: null,           gateway_ports: [JIB], rail: true}
+  - {id: JIB, city: Djibouti,     country: Djibouti,      role: gateway,     airport: JIB, port: Djibouti,       gateway_ports: [],    rail: true}
+  - {id: JUB, city: Juba,         country: South Sudan,   role: destination, airport: JUB, port: null,           gateway_ports: [MBA], rail: false}
+  - {id: NBO, city: Nairobi,      country: Kenya,         role: destination, airport: NBO, port: null,           gateway_ports: [MBA], rail: true}
+  - {id: MBA, city: Mombasa,      country: Kenya,         role: gateway,     airport: MBA, port: Mombasa,        gateway_ports: [],    rail: true}
+
+# Mode settings. Costs were set so typical lanes match the EDA medians (air ~$10/kg, ocean ~$1.7/kg,
+# truck ~$2.5/kg); step 5 recalibrates them on training years only. All values are assumptions to be calibrated (cost from the training years of the
+# shipment data in step 5) or replaced with sourced figures (e.g. GLEC Framework for CO2).
+modes:
+  air:
+    speed_kmh: 750            # assumption: block speed incl. climb/descent
+    circuity: 1.05            # assumption: flown distance / great-circle distance
+    handling_days: 1.5        # assumption: cargo acceptance + customs at both ends
+    headway_days: 1.0         # assumption: daily departures, so the average wait is half of this
+    usd_per_kg: 4.0           # assumption, fixed part per leg
+    usd_per_kg_km: 0.0007     # assumption, variable part
+    co2_g_per_tonne_km: 600   # assumption
+    capacity_tonnes_week: 40  # assumption per lane
+  sea:
+    speed_knots: 16           # assumption: container ship service speed
+    handling_days: 4.0        # assumption: port dwell + customs at both ends
+    headway_days: 7.0         # assumption: weekly sailings
+    usd_per_kg: 0.8
+    usd_per_kg_km: 0.00007
+    co2_g_per_tonne_km: 15
+    capacity_tonnes_week: 400
+  road:
+    speed_factor: 0.6         # assumption: trucks reach 60% of the OSRM car speed on long hauls
+    circuity: 1.3             # used only when OSRM is unavailable
+    handling_days: 0.5
+    border_days: 1.5          # assumption: extra time when a road leg crosses a border
+    headway_days: 0.0         # trucks leave when loaded
+    usd_per_kg: 0.4
+    usd_per_kg_km: 0.0012
+    co2_g_per_tonne_km: 80
+    capacity_tonnes_week: 200
+  rail:
+    speed_kmh: 25             # assumption: average freight-train speed incl. stops (no free measured data)
+    circuity: 1.25
+    handling_days: 1.0
+    headway_days: 2.0
+    usd_per_kg: 0.3
+    usd_per_kg_km: 0.0004
+    co2_g_per_tonne_km: 25
+    capacity_tonnes_week: 300
+  transfer:
+    days: 0.5                 # assumption: switching mode at a hub
+    usd_per_kg: 0.05
+
+# ---------------------------------------------------------------- optimizer
+optimizer:
+  k_paths: 6                  # candidate paths per shipment
+  max_legs: 4
+  late_penalty_usd_per_kg_day: 0.50   # assumption: cost of a stock-out day, per kg
+  co2_price_usd_per_tonne: 0          # set > 0 to make the optimizer care about CO2
+  deadline: soft              # "hard" = never plan a late arrival; "soft" = allowed with penalty
+  risk_quantile: 0.8          # plan with the time we are 80% sure of, once the ML model supplies spread
+  time_limit_s: 60
+  planning_window_days: 21            # assumption: goods are ready this many days before the promised date
+  window_sensitivity_days: [10, 14, 21, 30, 45]   # results are reported for each, because the window drives everything
+  rule_of_thumb_air_below_days: 30    # baseline rule: fly it if there are fewer days than this, else ship it
+  # development scenarios use the validation year; the test years (2014-2015) wait for the final test
+  scenario_from: "2013-01-01"
+  scenario_to: "2013-12-31"
+
+# disruption replayed by scripts/plan_routes.py. hub "auto" = the busiest sea gateway in the optimized plan.
+# Modelled on Cyclone Idai, which closed Beira port for about a week (IMF PortWatch event IDAI-19).
+replan_scenario:
+  hub: auto
+  closure_days: 10
+
+# shipment destination country (as written in the data) -> network hub
+destination_hubs:
+  South Africa: JNB
+  Nigeria: LOS
+  "Côte d'Ivoire": ABJ
+  Uganda: EBB
+  Vietnam: SGN
+  Zambia: LUN
+  Haiti: PAP
+  Mozambique: MPM
+  Zimbabwe: HRE
+  Tanzania: DAR
+  Rwanda: KGL
+  "Congo, DRC": FIH
+  Guyana: GEO
+  Ethiopia: ADD
+  South Sudan: JUB
+  Kenya: NBO
+
+# ---------------------------------------------------------------- business impact
+impact:
+  usd_to_inr: 84.0            # assumption: update to the day's rate

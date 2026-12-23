@@ -1,0 +1,53 @@
+{
+  "classifier": "B2 logistic regression",
+  "threshold": 0.9294,
+  "features": [
+    "line_item_quantity",
+    "line_item_value",
+    "pack_price",
+    "unit_price",
+    "weight_kg",
+    "value_per_kg",
+    "days_pq_to_scheduled",
+    "days_po_to_scheduled",
+    "unit_of_measure_per_pack",
+    "shipment_mode",
+    "fulfill_via",
+    "vendor_inco_term",
+    "managed_by",
+    "product_group",
+    "sub_classification",
+    "dosage_form",
+    "first_line_designation",
+    "origin_country_eff",
+    "weight_source",
+    "sched_quarter",
+    "country",
+    "lane",
+    "vendor",
+    "manufacturing_site",
+    "molecule_test_type",
+    "brand",
+    "zero_value",
+    "date_conflict",
+    "sched_month",
+    "sched_weekday"
+  ],
+  "validation": {
+    "pr_auc": 0.3352,
+    "roc_auc": 0.7497,
+    "recall_at_p0.5": 0.0789,
+    "threshold": 0.9294,
+    "f1_at_threshold": 0.1364
+  },
+  "params": {
+    "model__C": 7.57948,
+    "cv_pr_auc": 0.1544
+  },
+  "delay_days_mae": {
+    "arrives on scheduled date (0)": 13.58805031446541,
+    "training median": 13.58805031446541,
+    "xgboost": 17.27840232849121
+  },
+  "trained_on": "2006-05-02 to 2012-12-31"
+}

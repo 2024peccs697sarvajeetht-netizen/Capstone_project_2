@@ -1,0 +1,50 @@
+{
+  "strict (precision >= 0.5, chosen on validation)": {
+    "accuracy": 0.8207547169811321,
+    "accuracy_if_always_on_time": 0.8207547169811321,
+    "balanced_accuracy": 0.5308529945553538,
+    "precision": 0.5,
+    "recall": 0.07894736842105263,
+    "f1": 0.13636363636363635,
+    "pr_auc": 0.33511628644265884,
+    "roc_auc": 0.7497017207770383,
+    "flagged": 36,
+    "caught_late": 18,
+    "false_alarms": 18,
+    "missed_late": 210,
+    "correct_on_time": 1026,
+    "raw_threshold": 0.9294
+  },
+  "balanced (raw score 0.5)": {
+    "accuracy": 0.5911949685534591,
+    "accuracy_if_always_on_time": 0.8207547169811321,
+    "balanced_accuracy": 0.7081064730792499,
+    "precision": 0.29083094555873923,
+    "recall": 0.8903508771929824,
+    "f1": 0.43844492440604754,
+    "pr_auc": 0.33511628644265884,
+    "roc_auc": 0.7497017207770383,
+    "flagged": 698,
+    "caught_late": 203,
+    "false_alarms": 495,
+    "missed_late": 25,
+    "correct_on_time": 549,
+    "raw_threshold": 0.5
+  },
+  "calibrated late chance >= 30%": {
+    "accuracy": 0.7916666666666666,
+    "accuracy_if_always_on_time": 0.8207547169811321,
+    "balanced_accuracy": 0.5199889090542448,
+    "precision": 0.2716049382716049,
+    "recall": 0.09649122807017543,
+    "f1": 0.1423948220064725,
+    "pr_auc": 0.33511628644265884,
+    "roc_auc": 0.7497017207770383,
+    "flagged": 81,
+    "caught_late": 22,
+    "false_alarms": 59,
+    "missed_late": 206,
+    "correct_on_time": 985,
+    "raw_threshold": 0.807834374572484
+  }
+}

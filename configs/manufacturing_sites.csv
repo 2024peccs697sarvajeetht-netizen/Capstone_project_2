@@ -1,0 +1,89 @@
+manufacturing_site,city,country,origin_hub,confidence
+"Aurobindo Unit III, India",Hyderabad,India,HYD,high
+Mylan (formerly Matrix) Nashik,Nashik,India,BOM,high
+Hetero Unit III Hyderabad IN,Hyderabad,India,HYD,high
+"Cipla, Goa, India",Goa,India,GOI,high
+"Strides, Bangalore, India.",Bengaluru,India,BLR,high
+"Alere Medical Co., Ltd.",Chiba,Japan,,medium
+"Trinity Biotech, Plc",Bray,Ireland,,high
+ABBVIE Ludwigshafen Germany,Ludwigshafen,Germany,,high
+Inverness Japan,,Japan,,medium
+ABBVIE (Abbott) Logis. UK,,United Kingdom,,medium
+"BMS Meymac, France",Meymac,France,,high
+"Aspen-OSD, Port Elizabeth, SA",Port Elizabeth,South Africa,,high
+Chembio Diagnostics Sys. Inc.,Medford NY,United States,EWR,medium
+"MSD, Haarlem, NL",Haarlem,Netherlands,,high
+"Standard Diagnostics, Korea",Yongin,South Korea,,medium
+"Aurobindo Unit VII, IN",Jadcherla,India,HYD,medium
+"KHB Test Kit Facility, Shanghai China",Shanghai,China,PVG,high
+"Emcure Plot No.P-2, I.T-B.T. Park, Phase II, MIDC, Hinjwadi, Pune, India",Pune,India,BOM,high
+GSK Mississauga (Canada),Mississauga,Canada,,high
+"Janssen-Cilag, Latina, IT",Latina,Italy,,high
+"Micro labs, Verna, Goa, India",Goa,India,GOI,high
+"Cipla, Kurkumbh, India",Kurkumbh,India,BOM,high
+Roche Basel,Basel,Switzerland,,high
+"Hetero, Jadcherla, unit 5, IN",Jadcherla,India,HYD,high
+"Pacific Biotech, Thailand",,Thailand,,medium
+"Cipla, Patalganga, India",Patalganga,India,BOM,high
+"Ranbaxy, Paonta Shahib, India",Paonta Sahib,India,DEL,high
+Bio-Rad Laboratories,,Unknown,,low
+GSK Ware (UK),Ware,United Kingdom,,high
+ABBVIE GmbH & Co.KG Wiesbaden,Wiesbaden,Germany,,high
+Gilead(Nycomed) Oranienburg DE,Oranienburg,Germany,,high
+ABBVIE (Abbott) France,,France,,medium
+Bristol-Myers Squibb Anagni IT,Anagni,Italy,,high
+"Mylan,  H-12 & H-13, India",,India,BOM,low
+"MSD Midrand, J'burg, SA",Midrand,South Africa,,high
+GSK Cape Town Factory (South Africa),Cape Town,South Africa,,high
+Roche Madrid,Madrid,Spain,,high
+Cipla Ltd A-42 MIDC Mahar. IN,,India,BOM,medium
+"BMS Evansville, US",Evansville,United States,ORD,high
+Premier Med. Corp Ltd. India,,India,BOM,low
+GSK Aranda,Aranda de Duero,Spain,,medium
+"Boehringer Ing., Koropi, GR",Koropi,Greece,,high
+Not Applicable,,Unknown,,low
+"Orasure Technologies, Inc USA",Bethlehem PA,United States,EWR,medium
+"BI, Ingelheim, Germany",Ingelheim,Germany,,high
+MSD Elkton USA,Elkton,United States,EWR,medium
+Ranbaxy per Shasun Pharma,,India,MAA,low
+Inverness USA,,United States,,low
+"MSD Manati, Puerto Rico, (USA)",Manati,Puerto Rico,,high
+"Novartis Pharma Suffern, USA",Suffern NY,United States,EWR,high
+"Micro Labs, Hosur, India",Hosur,India,BLR,high
+Macleods Daman Plant INDIA,Daman,India,BOM,high
+ABBVIE (Abbott) St. P'burg USA,St. Petersburg FL,United States,,medium
+GSK Crawley,Crawley,United Kingdom,,high
+"Orasure Technologies, Inc",Bethlehem PA,United States,EWR,medium
+Boehringer Ingelheim Roxane US,Columbus OH,United States,ORD,medium
+"Novartis Pharma AG, Switzerland",,Switzerland,,medium
+bioLytical Laboratories,Richmond BC,Canada,,medium
+Ipca Dadra/Nagar Haveli IN,Dadra and Nagar Haveli,India,BOM,high
+"Micro Labs Ltd. (Brown & Burk), India",,India,BLR,low
+"MSD Patheon, Canada",,Canada,,medium
+"GSK, U1, Poznan, Poland",Poznan,Poland,,high
+INVERNESS ANY,,Unknown,,low
+Human Diagnostic,Wiesbaden,Germany,,low
+Ranbaxy Fine Chemicals LTD,,India,DEL,low
+MSD South Granville Australia,South Granville,Australia,,high
+"EY Laboratories, USA",,United States,,low
+"Medopharm Malur Factory, INDIA",Malur,India,BLR,high
+ABBVIE (Abbott) Japan Co. Ltd.,,Japan,,medium
+"Janssen Ortho LLC, Puerto Rico",,Puerto Rico,,high
+"Guilin OSD site, No 17, China",Guilin,China,SZX,medium
+Ranbaxy per Shasun Pharma Ltd,,India,MAA,low
+Gland Pharma Ltd Pally Factory,Hyderabad,India,HYD,medium
+ABBSP,,Unknown,,low
+"OMEGA Diagnostics, UK",,United Kingdom,,medium
+BUNDI INTERNATIONAL DIAGNOSTICS LTD,,Unknown,,low
+INVERNESS ORGENICS LINE,Yavne,Israel,,low
+Meditab (for Cipla) Daman IN,Daman,India,BOM,high
+"Weifa A.S., Hausmanngt. 6, P.O. Box 9113 GrÃ¸nland, 0133, Oslo, Norway",Oslo,Norway,,high
+Premier Medical Corporation,,India,BOM,low
+ABBVIE Labs North Chicago US,North Chicago,United States,ORD,high
+"Medochemie Factory A, CY",,Cyprus,,high
+"Remedica, Limassol, Cyprus",Limassol,Cyprus,,high
+GSK Barnard Castle UK,Barnard Castle,United Kingdom,,high
+"Gland Pharma, Hyderabad, IN",Hyderabad,India,HYD,high
+"Access BIO, L.C.",Somerset NJ,United States,EWR,medium
+Mepro Pharm Wadhwan Unit II,Wadhwan,India,BOM,medium
+MedMira Inc.,Halifax,Canada,,medium

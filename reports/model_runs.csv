@@ -1,0 +1,6 @@
+model,pr_auc,roc_auc,recall_at_p0.5,threshold,f1_at_threshold,params
+B2 logistic regression,0.3352,0.7497,0.0789,0.9294,0.1364,"{""model__C"": 7.57948, ""cv_pr_auc"": 0.1544}"
+M2 xgboost,0.3137,0.7331,0.0044,0.8615,0.0087,"{""model__colsample_bytree"": 0.578, ""model__learning_rate"": 0.0119, ""model__max_depth"": 5, ""model__min_child_weight"": 4, ""model__reg_lambda"": 0.21318, ""model__subsample"": 0.86036, ""cv_pr_auc"": 0.1593}"
+M1 random forest,0.3119,0.7263,0.0263,0.8084,0.05,"{""model__max_depth"": 11, ""model__max_features"": 0.77938, ""model__min_samples_leaf"": 10, ""cv_pr_auc"": 0.1718}"
+B1 mode x destination rate,0.2788,0.6394,0.0,1.0,0.0,"{""keys"": ""shipment_mode,country"", ""smoothing"": 20}"
+B0 never late (dummy),0.1792,0.5,0.0,1.0,0.0,{}
