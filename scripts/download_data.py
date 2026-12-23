@@ -5,13 +5,15 @@ Run:  uv run python scripts/download_data.py
 Files that already exist are skipped, so it is safe to run again.
 Owner: Member 1 (Data & ML).
 """
+import shutil
 import sys
 import time
 from pathlib import Path
 
 import requests
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 from freight_opt.config import load_config, path  # noqa: E402
 
 
@@ -40,12 +42,23 @@ def download(url: str, out: Path, retries: int = 5) -> None:
     raise RuntimeError(f"could not download {url}")
 
 
+def fetch_shipments() -> None:
+    """The unmodified USAID file is kept in data_sources/ (CC BY-ND allows that); download only if it is missing."""
+    out = path("raw") / "scms_shipments.csv"
+    local = ROOT / "data_sources" / "usaid_scms_shipments.csv"
+    if local.exists():
+        shutil.copy(local, out)
+        print(f"  copy  {out.name} from data_sources/ (unmodified original)")
+    else:
+        download(load_config()["sources"]["scms_shipments"], out)
+
+
 def main() -> None:
     cfg = load_config()["sources"]
     raw = path("raw")
 
     print("USAID shipments")
-    download(cfg["scms_shipments"], raw / "scms_shipments.csv")
+    fetch_shipments()
 
     print("BTS flights")
     for year, month in cfg["bts_months"]:
