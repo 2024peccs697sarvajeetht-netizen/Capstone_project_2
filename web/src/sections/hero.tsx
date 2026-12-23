@@ -49,7 +49,7 @@ export function Hero() {
             Dynamic Route Optimization · road · rail · air · sea
           </Badge>
           <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance md:text-5xl">
-            Ship medicines on time, for less.
+            Optimise routes for every landscape.
           </h1>
           <p className="max-w-xl text-lg text-pretty text-muted-foreground">
             A platform that predicts which shipments will arrive late, picks the cheapest mix of truck, train, ship and
